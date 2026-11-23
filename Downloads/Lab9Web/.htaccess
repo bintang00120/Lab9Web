@@ -1,0 +1,10 @@
+# Opsional: URL ringkas, /Lab9Web/barang/list -> index.php?page=barang/list
+# Memerlukan mod_rewrite aktif dan AllowOverride All pada konfigurasi Apache.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # Jika file atau direktori fisik tersedia, layani secara langsung
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    # Selain itu, arahkan ke router utama
+    RewriteRule ^(.+)$ index.php?page=$1 [QSA,L]
+</IfModule>
