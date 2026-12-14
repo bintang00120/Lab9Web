@@ -1,0 +1,28 @@
+PERUBAHAN PADA index.php
+========================
+Tambahkan route "artikel/api-demo" ke whitelist routing yang sudah ada
+(sesuaikan dengan bentuk array/switch di index.php Praktikum 10-11).
+
+Contoh jika memakai array whitelist:
+
+    $routes = [
+        'artikel/index'    => 'module/artikel/index.php',
+        'artikel/add'      => 'module/artikel/add.php',
+        'artikel/edit'     => 'module/artikel/edit.php',
+        'artikel/delete'   => 'module/artikel/delete.php',
+        'artikel/api-demo' => 'module/artikel/api-demo.php',   // <-- BARU
+        // route auth & dashboard Praktikum 11 tetap dipertahankan
+    ];
+
+Akses: http://localhost/Lab10Web/artikel/api-demo
+
+PENTING: api/artikel.php TIDAK dilewatkan front controller. Ia diakses langsung
+sebagai file mandiri. Jika .htaccess mengarahkan semua URL ke index.php,
+pastikan ada pengecualian untuk file/folder yang nyata, misalnya:
+
+    RewriteEngine On
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ index.php?path=$1 [QSA,L]
+
+Aturan !-f membuat /api/artikel.php dan /assets/js/*.js dilayani langsung.
